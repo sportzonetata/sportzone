@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า - SportZone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #qr-section {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        #qr-section img {
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+        }
+
+        #cart-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .product {
+            width: 200px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #0055a4;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background-color: #003f7d;
+        }
+        #qr-section {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+#qr-section img {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+button {
+    background-color: #0055a4;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 8px;
+}
+button:hover {
+    background-color: #003f7d;
+}
+
+    </style>
+</head>
+<body>
+<header>
+    <h1>ตะกร้าสินค้า</h1>
+    <p>ตรวจสอบรายการสินค้าในตะกร้าของคุณ</p>
+</header>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+</nav>
+
+<main>
+    <h2>รายการสินค้าในตะกร้า</h2>
+    <section id="cart-items"></section>
+    <h3 id="total-price">ราคารวม: 0 บาท</h3>
+
+    <button onclick="clearCart()">ล้างตะกร้า</button>
+    <button onclick="checkout()">สั่งซื้อสินค้า</button>
+
+    <div id="qr-section">
+        <h3>สแกน QR เพื่อชำระเงิน</h3>
+        <img src="37200.jpg" alt="QR Payment">
+        <p id="qr-amount"></p>
+        <button onclick="confirmOrder()">ยืนยันการสั่งซื้อ</button>
+    </div>
+    <h2>ข้อมูลจัดส่ง</h2>
+<form id="customer-form" style="max-width:400px; margin:auto;">
+    <label>ชื่อ-นามสกุล:</label>
+    <input type="text" id="customer-name" required style="width:100%; margin-bottom:10px;">
+
+    <label>ที่อยู่จัดส่ง:</label>
+    <textarea id="customer-address" required rows="4" style="width:100%; margin-bottom:10px;"></textarea>
+
+    <label>เบอร์โทร:</label>
+    <input type="tel" id="customer-phone" required style="width:100%; margin-bottom:10px;">
+
+    <button type="submit" style="background:#0055A4; color:#fff; border:none; padding:10px 20px; border-radius:5px;">บันทึกข้อมูล</button>
+</form>
+
+
+
+</main>
+
+
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+
+<script>
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    // Show with animation
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+
+    // Remove after 3s
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => document.body.removeChild(toast), 500);
+    }, 3000);
+}
+
+    function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("show");
+    }
+    
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cart-count').textContent = cart.reduce((acc, item) => acc + item.quantity, 0);
+    }
+    
+    function renderCart() {
+        const cartItemsContainer = document.getElementById('cart-items');
+        cartItemsContainer.innerHTML = '';
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let total = 0;
+    
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p>ไม่มีสินค้าในตะกร้า</p>';
+            document.getElementById('qr-section').style.display = 'none';
+        } else {
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.classList.add('product');
+                itemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <h3>${item.name}</h3>
+                    <p>ราคา: ${item.price} บาท</p>
+                    <p>จำนวน: ${item.quantity}</p>
+                    <button onclick="removeItem(${index})">ลบสินค้า</button>
+                `;
+                cartItemsContainer.appendChild(itemDiv);
+                total += item.price * item.quantity;
+            });
+        }
+        document.getElementById('total-price').textContent = `ราคารวม: ${total} บาท`;
+        updateCartCount();
+    }
+    
+    function removeItem(index) {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+    }
+    
+    function clearCart() {
+    if (confirm('ต้องการล้างตะกร้าหรือไม่?')) {
+        localStorage.removeItem('cart');
+        renderCart();
+        showToast('🧹 ล้างตะกร้าเรียบร้อยแล้ว');
+    }
+}
+    
+    function checkout() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        if (cart.length === 0) {
+            alert('ไม่มีสินค้าในตะกร้า');
+            return;
+        }
+        const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        document.getElementById('qr-amount').textContent = `ยอดโอน: ${total} บาท`;
+        document.getElementById('qr-section').style.display = 'block';
+    }
+    
+    function confirmOrder() {
+    showToast('✅ ยืนยันการสั่งซื้อเรียบร้อย ขอบคุณที่ใช้บริการ SportZone');
+    localStorage.removeItem('cart');
+    renderCart();
+    document.getElementById('qr-section').style.display = 'none';
+}
+    document.addEventListener('DOMContentLoaded', renderCart);
+    // โหลดข้อมูลลูกค้าอัตโนมัติเมื่อเปิดหน้า
+document.addEventListener('DOMContentLoaded', () => {
+    const customerData = JSON.parse(localStorage.getItem('customerData'));
+    if (customerData) {
+        document.getElementById('customer-name').value = customerData.name;
+        document.getElementById('customer-address').value = customerData.address;
+        document.getElementById('customer-phone').value = customerData.phone;
+    }
+});
+
+// บันทึกข้อมูลลูกค้า
+document.getElementById('customer-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.getElementById('customer-name').value.trim();
+    const address = document.getElementById('customer-address').value.trim();
+    const phone = document.getElementById('customer-phone').value.trim();
+
+    if (!name || !address || !phone) {
+        showToast('⚠️ กรุณากรอกข้อมูลให้ครบถ้วน');
+        return;
+    }
+
+    const customerData = { name, address, phone };
+    localStorage.setItem('customerData', JSON.stringify(customerData));
+    showToast('✅ บันทึกข้อมูลจัดส่งเรียบร้อย');
+});
+
+// ใช้ร่วมกับ confirmOrder เดิม
+function confirmOrder() {
+    const customerData = JSON.parse(localStorage.getItem('customerData'));
+    if (!customerData || !customerData.name || !customerData.address || !customerData.phone) {
+        showToast('⚠️ กรุณากรอกและบันทึกข้อมูลจัดส่งก่อนทำการสั่งซื้อ');
+        return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) {
+        showToast('⚠️ ไม่พบสินค้าในตะกร้า');
+        return;
+    }
+
+    // แสดงข้อมูลคำสั่งซื้อ
+    let orderSummary = `🛒 ยอดรวม: ${document.getElementById('total-price').textContent}\n`;
+    orderSummary += `👤 ชื่อ: ${customerData.name}\n`;
+    orderSummary += `🏠 ที่อยู่: ${customerData.address}\n`;
+    orderSummary += `📞 เบอร์โทร: ${customerData.phone}`;
+
+    showToast('✅ ยืนยันคำสั่งซื้อเรียบร้อย\n\n' + orderSummary);
+
+    localStorage.removeItem('cart');
+    renderCart();
+    document.getElementById('qr-section').style.display = 'none';
+}
+
+    </script>
+    
+
+</body>
+</html>

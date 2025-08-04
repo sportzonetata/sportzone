@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>เกี่ยวกับเรา - SportZone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>เกี่ยวกับเรา</h1>
+    <p>เบื้องหลังร้าน SportZone</p>
+</header>
+
+
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
+  
+
+<main>
+    <section style="max-width: 800px; margin: auto; padding: 20px;">
+        <h2>SportZone คือใคร?</h2>
+        <p>
+            SportZone ก่อตั้งในปี 2020 โดยมีเป้าหมายเพื่อเป็นร้านอุปกรณ์กีฬาชั้นนำของไทย
+            เราคัดสรรเฉพาะสินค้าอุปกรณ์กีฬาที่มีคุณภาพในราคายุติธรรม พร้อมการบริการที่เป็นมิตร
+            เพื่อสร้างแรงบันดาลใจให้ทุกคนสามารถเริ่มต้นออกกำลังกายและใช้ชีวิตอย่างมีสุขภาพดี
+        </p>
+
+        <h3>ทำไมต้องเลือกเรา?</h3>
+        <ul>
+            <li>✅ สินค้าแท้จากแบรนด์ชั้นนำ</li>
+            <li>✅ ราคายุติธรรมและจัดโปรโมชั่นทุกเดือน</li>
+            <li>✅ จัดส่งรวดเร็วถึงบ้านทั่วประเทศ</li>
+            <li>✅ บริการหลังการขายและให้คำปรึกษาด้านการออกกำลังกาย</li>
+            <li>✅ สนับสนุนกีฬาไทยและกิจกรรมชุมชน</li>
+        </ul>
+
+        <h3>พันธกิจของเรา</h3>
+        <p>
+            SportZone มุ่งมั่นในการส่งเสริมให้คนไทยรักสุขภาพมากขึ้นผ่านการออกกำลังกาย
+            เรามีความตั้งใจในการให้บริการด้วยความซื่อสัตย์ ซื่อตรง และคำนึงถึงความพึงพอใจของลูกค้าเป็นสำคัญ
+        </p>
+
+        <h3>พบกับเราได้ที่</h3>
+        <p>
+            📍 <strong>หน้าร้าน SportZone</strong> ทั้งในกรุงเทพฯ เชียงใหม่ และกำลังขยายไปยังจังหวัดอื่นๆ<br>
+            📞 โทร: 02-123-4567<br>
+            ✉️ Email: contact@sportzone.co.th<br>
+            Facebook: <a href="#">SportZone Thailand</a> | Instagram: @sportzone_th
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+
+<script>
+   function toggleMenu() {
+    const links = document.getElementById("navLinks");
+    links.classList.toggle("show");
+}
+
+// ฟังก์ชันอัปเดตจำนวนสินค้าบนตะกร้า
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountElem = document.getElementById('cart-count');
+    if (cartCountElem) {
+        cartCountElem.textContent = totalQuantity;
+    }
+}
+
+// ฟังก์ชันเพิ่มสินค้าเข้าตะกร้า
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1, image });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // แจ้งเตือนแบบ Toast
+    const toast = document.createElement('div');
+    toast.textContent = `✅ เพิ่ม ${name} ลงตะกร้าแล้ว`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.backgroundColor = '#333';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '10000';
+    toast.style.fontSize = '16px';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.5)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+// เรียกอัปเดตจำนวนตะกร้าทันทีที่โหลดหน้า
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>สินค้า - SportZone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>สินค้า</h1>
+    <p>รวมอุปกรณ์กีฬาทุกประเภทที่คุณต้องการ</p>
+</header>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+</nav>
+
+<main>
+    <input type="text" id="search-input" placeholder="🔍 ค้นหาสินค้า..." style="padding:10px; width:90%; max-width:400px; margin:20px auto; display:block; border:1px solid #ccc; border-radius:8px; font-size:16px;">
+
+    <section class="product-section">
+        <div class="product">
+            <img src="images.jpg" alt="ลูกบาสเกตบอล" />
+            <h3>ลูกบาสเกตบอล</h3>
+            <p>ราคา: 650 บาท</p>
+            <button onclick="addToCart('ลูกบาสเกตบอล', 650, 'images.jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+        
+        <div class="product">
+            <img src="download.jpg" alt="เสื้อกีฬา" />
+            <h3>เสื้อกีฬา</h3>
+            <p>ราคา: 300 บาท</p>
+            <button onclick="addToCart('เสื้อกีฬา', 300, 'download.jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="bo.jpg" alt="ฟุตบอล">
+            <h3>ลูกฟุตบอล</h3>
+            <p>ราคา: 450 บาท</p>
+            <button onclick="addToCart('ลูกฟุตบอล', 450, 'bo.jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="n.avif" alt="รองเท้ากีฬา">
+            <h3>รองเท้ากีฬา</h3>
+            <p>ราคา: 1,200 บาท</p>
+            <button onclick="addToCart('รองเท้ากีฬา', 1200, 'n.avif')">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="download (1).jpg" alt="ไม้แบดมินตัน">
+            <h3>ไม้แบดมินตัน</h3>
+            <p>ราคา: 750 บาท</p>
+            <button onclick="addToCart('ไม้แบดมินตัน', 750, 'download (1).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+        <div class="product">
+            <img src="images (1).jpg" alt="ถุงมือฟิตเนส">
+            <h3>ถุงมือฟิตเนส</h3>
+            <p>ราคา: 250 บาท</p>
+            <button onclick="addToCart('ถุงมือฟิตเนส', 250, 'images (1).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+
+        <div class="product">
+            <img src="download (2).jpg" alt="หมวกวิ่ง">
+            <h3>หมวกวิ่ง</h3>
+            <p>ราคา: 350 บาท</p>
+            <button onclick="addToCart('หมวกวิ่ง', 350, 'download (2).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+
+        <div class="product">
+            <img src="download (3).jpg" alt="กระเป๋ากีฬา">
+            <h3>กระเป๋ากีฬา</h3>
+            <p>ราคา: 550 บาท</p>
+            <button onclick="addToCart('กระเป๋ากีฬา', 550, 'download (3).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+
+        <div class="product">
+            <img src="download (4).jpg" alt="สนับเข่า">
+            <h3>สนับเข่า</h3>
+            <p>ราคา: 200 บาท</p>
+            <button onclick="addToCart('สนับเข่า', 200, 'download (4).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+
+        <div class="product">
+            <img src="download (5).jpg" alt="สายรัดข้อมือ">
+            <h3>สายรัดข้อมือ</h3>
+            <p>ราคา: 150 บาท</p>
+            <button onclick="addToCart('สายรัดข้อมือ', 150, 'download (5).jpg')">เพิ่มลงตะกร้า</button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+
+<script>
+    document.getElementById('search-input').addEventListener('input', function() {
+    const filter = this.value.toLowerCase();
+    const products = document.querySelectorAll('.product-section .product');
+
+    products.forEach(product => {
+        const name = product.querySelector('h3').textContent.toLowerCase();
+        if (name.includes(filter)) {
+            product.style.display = '';
+        } else {
+            product.style.display = 'none';
+        }
+    });
+});
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+    document.getElementById("cart-count").textContent = cartCount;
+}
+
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name: name, price: price, quantity: 1, image: image });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // แสดง Toast แจ้งเตือนแทน alert
+    const toast = document.createElement('div');
+    toast.textContent = `✅ ${name} ถูกเพิ่มลงในตะกร้าแล้ว`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.backgroundColor = '#333';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '1000';
+    toast.style.fontSize = '16px';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.5)';
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

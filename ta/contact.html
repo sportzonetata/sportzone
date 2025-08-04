@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ติดต่อเรา - SportZone</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+<header>
+    <h1>ติดต่อเรา</h1>
+    <p>สอบถามหรือแนะนำเพิ่มเติมได้ที่นี่</p>
+</header>
+
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
+  
+  
+
+<main>
+    <form action="#" method="post" style="max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h3>ส่งข้อความถึงเรา</h3>
+        <label for="name">ชื่อ:</label><br>
+        <input type="text" id="name" name="name" required style="width: 100%; padding: 8px; margin: 5px 0 15px;"><br>
+
+        <label for="email">อีเมล:</label><br>
+        <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; margin: 5px 0 15px;"><br>
+
+        <label for="message">ข้อความ:</label><br>
+        <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 8px;"></textarea><br><br>
+
+        <button type="submit" style="background: #0055A4; color: white; border: none; padding: 10px 20px; border-radius: 5px;">ส่งข้อความ</button>
+    </form>
+</main>
+
+<main>
+    <p>📞 โทร: 02-123-4567</p>
+    <p>📧 อีเมล: contact@sportzone.co.th</p>
+    <p>📍 ที่อยู่: 123 ถนนกีฬากลาง, เขตบางกอกน้อย, กรุงเทพฯ 10100</p>
+</main>
+
+
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+<script>
+   function toggleMenu() {
+    const links = document.getElementById("navLinks");
+    links.classList.toggle("show");
+}
+
+// ฟังก์ชันอัปเดตจำนวนสินค้าบนตะกร้า
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountElem = document.getElementById('cart-count');
+    if (cartCountElem) {
+        cartCountElem.textContent = totalQuantity;
+    }
+}
+
+// ฟังก์ชันเพิ่มสินค้าเข้าตะกร้า
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1, image });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // แจ้งเตือนแบบ Toast
+    const toast = document.createElement('div');
+    toast.textContent = `✅ เพิ่ม ${name} ลงตะกร้าแล้ว`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.backgroundColor = '#333';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '10000';
+    toast.style.fontSize = '16px';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.5)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+// เรียกอัปเดตจำนวนตะกร้าทันทีที่โหลดหน้า
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    </script>
+    
+</body>
+</html>

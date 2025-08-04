@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>โปรโมชั่น - SportZone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>โปรโมชั่น</h1>
+    <p>ดีลพิเศษสำหรับคุณ</p>
+</header>
+
+
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
+  
+
+  <main style="max-width: 800px; margin: auto; padding: 20px;">
+    <ul style="font-size: 18px; line-height: 1.6;">
+        <li>🔥 ลด 20% สำหรับรองเท้ากีฬาทุกรุ่น (วันนี้ - 31 ก.ค.)</li>
+        <li>🎁 ซื้อไม้แบด แถมฟรีลูกขนไก่ 1 กล่อง</li>
+        <li>📦 ส่งฟรีเมื่อซื้อครบ 1,000 บาท</li>
+        <li>🏋️‍♂️ ซื้อเสื่อโยคะ รับส่วนลดเพิ่ม 10% เมื่อซื้อพร้อมอุปกรณ์ฟิตเนส</li>
+        <li>👕 เสื้อกีฬา ซื้อ 2 แถม 1 ฟรี (วันนี้ - 15 ส.ค.)</li>
+        <li>🎉 สมาชิกใหม่ รับคูปองส่วนลด 100 บาททันทีเมื่อสมัครสมาชิก</li>
+    </ul>
+</main>
+
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const links = document.getElementById("navLinks");
+    links.classList.toggle("show");
+}
+
+// ฟังก์ชันอัปเดตจำนวนสินค้าบนตะกร้า
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountElem = document.getElementById('cart-count');
+    if (cartCountElem) {
+        cartCountElem.textContent = totalQuantity;
+    }
+}
+
+// ฟังก์ชันเพิ่มสินค้าเข้าตะกร้า
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1, image });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // แจ้งเตือนแบบ Toast
+    const toast = document.createElement('div');
+    toast.textContent = `✅ เพิ่ม ${name} ลงตะกร้าแล้ว`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.backgroundColor = '#333';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '10000';
+    toast.style.fontSize = '16px';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.5)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+// เรียกอัปเดตจำนวนตะกร้าทันทีที่โหลดหน้า
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    </script>
+    
+
+</body>
+</html>

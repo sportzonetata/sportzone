@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ข่าวสาร - SportZone</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>ข่าวสาร</h1>
+    <p>อัปเดตล่าสุดจาก SportZone</p>
+</header>
+
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰ เมนู</div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="promotions.html">โปรโมชั่น</a>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="articles.html">บทความกีฬา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="cart.html" id="cart-btn">🛒 ตะกร้า (<span id="cart-count">0</span>)</a>
+    </div>
+  </nav>
+  
+
+  <main style="max-width: 800px; margin: auto; padding: 20px;">
+    <article style="margin-bottom: 20px;">
+        <h3>📍 SportZone เปิดสาขาใหม่ที่เชียงใหม่!</h3>
+        <p>พบกับสินค้าครบครัน พร้อมโปรโมชั่นเปิดร้าน วันที่ 1 กรกฎาคมนี้</p>
+    </article>
+    <article style="margin-bottom: 20px;">
+        <h3>⚽ SportZone สนับสนุนการแข่งขันฟุตบอลเยาวชนระดับจังหวัด</h3>
+        <p>เราเชื่อว่าการสนับสนุนเยาวชนคือการสร้างรากฐานการกีฬาอย่างยั่งยืน</p>
+    </article>
+    <article style="margin-bottom: 20px;">
+        <h3>🏃 เปิดรับสมัครแข่งขันวิ่ง SportZone Mini Marathon 2025</h3>
+        <p>กิจกรรมเพื่อสุขภาพและการกุศล วันที่ 15 สิงหาคมนี้ ที่สวนลุมพินี</p>
+    </article>
+    <article style="margin-bottom: 20px;">
+        <h3>🎉 SportZone ร่วมมือกับแบรนด์ดังออกคอลเลกชันพิเศษ</h3>
+        <p>เตรียมพบกับคอลเลกชันอุปกรณ์กีฬา Limited Edition เร็ว ๆ นี้</p>
+    </article>
+</main>
+<footer>
+    <p>© 2025 SportZone</p>
+</footer>
+
+<script>
+   function toggleMenu() {
+    const links = document.getElementById("navLinks");
+    links.classList.toggle("show");
+}
+
+// ฟังก์ชันอัปเดตจำนวนสินค้าบนตะกร้า
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountElem = document.getElementById('cart-count');
+    if (cartCountElem) {
+        cartCountElem.textContent = totalQuantity;
+    }
+}
+
+// ฟังก์ชันเพิ่มสินค้าเข้าตะกร้า
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1, image });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // แจ้งเตือนแบบ Toast
+    const toast = document.createElement('div');
+    toast.textContent = `✅ เพิ่ม ${name} ลงตะกร้าแล้ว`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.right = '20px';
+    toast.style.backgroundColor = '#333';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.zIndex = '10000';
+    toast.style.fontSize = '16px';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.5)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+// เรียกอัปเดตจำนวนตะกร้าทันทีที่โหลดหน้า
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    </script>
+    
+</body>
+</html>
